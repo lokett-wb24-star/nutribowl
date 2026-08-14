@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NutriBowl | Smart Healthy Menu</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f8f3;
+    color: #243528;
+}
+
+.container {
+    max-width: 480px;
+    margin: auto;
+    min-height: 100vh;
+    background: white;
+}
+
+header {
+    background: #e6f2e4;
+    padding: 22px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.tagline {
+    color: #617064;
+    margin-top: 5px;
+}
+
+section {
+    padding: 25px 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 25px;
+}
+
+.hero-icon {
+    font-size: 70px;
+}
+
+h1 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+.small {
+    color: #6b766d;
+    font-size: 13px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary {
+    width: 100%;
+    background: #315c3d;
+    color: white;
+}
+
+.secondary {
+    background: #edf3ed;
+    color: #315c3d;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e8df;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 12px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 18px;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccd7cd;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+.result {
+    text-align: center;
+    background: #eef7ec;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.bmi-number {
+    font-size: 42px;
+    font-weight: bold;
+    margin: 8px;
+}
+
+.pill {
+    display: inline-block;
+    background: #dcebd9;
+    color: #315c3d;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.food {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.food-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: #eef5ec;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+}
+
+.food-info {
+    flex: 1;
+}
+
+.food-info h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.food-info p {
+    margin: 0;
+    font-size: 12px;
+    color: #6b766d;
+}
+
+.price {
+    margin-top: 6px;
+    font-weight: bold;
+}
+
+.add-button {
+    background: #315c3d;
+    color: white;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none;
+}
+
+.cart-bar {
+    position: sticky;
+    bottom: 0;
+    background: #315c3d;
+    color: white;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px -20px -25px;
+}
+
+.cart-bar button {
+    background: white;
+    color: #315c3d;
+    padding: 10px 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<div class="logo">
+🥗 NutriBowl
+</div>
+
+<div class="tagline">
+Scan. Check. Choose.
+</div>
+
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<div id="home">
+
+<section class="hero">
+
+<div class="hero-icon">
+🥗
+</div>
+
+<h1>
+Your Personalised Menu
+</h1>
+
+<p>
+Discover food recommendations based on your BMI and personal goal.
+</p>
+
+<button class="primary" onclick="showPage('test')">
+Start My Menu
+</button>
+
+</section>
+
+
+<section>
+
+<div class="card">
+
+<b>⭐ Student Friendly</b>
+
+<p class="small">
+Affordable meals starting from RM5.90.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<b>🌱 Healthy Choices</b>
+
+<p class="small">
+Choose from balanced bowls, salads and fresh sides.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<b>📱 Easy Ordering</b>
+
+<p class="small">
+Select your food and check your total instantly.
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+
+
+<!-- ================= BMI TEST ================= -->
+
+<div id="test" class="hidden">
+
+<section>
+
+<h2>
+📏 Personalised Menu Test
+</h2>
+
+<p class="small">
+Enter your height and weight to receive a simple BMI-based recommendation.
+</p>
+
+
+<label>
+Height (cm)
+</label>
+
+<input
+id="height"
+type="number"
+placeholder="Example: 170"
+>
+
+
+<label>
+Weight (kg)
+</label>
+
+<input
+id="weight"
+type="number"
+placeholder="Example: 65"
+>
+
+
+<label>
+What is your goal?
+</label>
+
+<select id="goal">
+
+<option value="healthy">
+Eat healthier
+</option>
+
+<option value="maintain">
+Maintain my weight
+</option>
+
+<option value="energy">
+More energy
+</option>
+
+<option value="light">
+Choose lighter meals
+</option>
+
+</select>
+
+
+<br><br>
+
+<button
+class="primary"
+onclick="calculateBMI()"
+>
+
+Calculate My BMI
+
+</button>
+
+
+<p class="small">
+
+BMI is used here only as a simple wellness screening tool
+and is not a medical diagnosis.
+
+</p>
+
+</section>
+
+</div>
+
+
+
+<!-- ================= RESULT ================= -->
+
+<div id="resultPage" class="hidden">
+
+<section>
+
+<h2>
+📊 Your Result
+</h2>
+
+
+<div class="result">
+
+<div class="small">
+Your BMI
+</div>
+
+<div
+id="bmiNumber"
+class="bmi-number"
+>
+22.5
+</div>
+
+<div
+id="bmiCategory"
+class="pill"
+>
+Normal Range
+</div>
+
+</div>
+
+
+<div class="card">
+
+<b id="recommendationTitle">
+Your Personalised Recommendation
+</b>
+
+<p
+id="recommendationText"
+class="small"
+>
+Let's build a balanced meal.
+</p>
+
+</div>
+
+
+<h2>
+🍽️ Recommended For You
+</h2>
+
+
+<div
+id="recommendedFoods"
+>
+</div>
+
+
+<br>
+
+
+<button
+class="secondary"
+style="width:100%"
+onclick="showPage('menu')"
+>
+
+View Full Menu
+
+</button>
+
+</section>
+
+</div>
+
+
+
+<!-- ================= FULL MENU ================= -->
+
+<div id="menu" class="hidden">
+
+<section>
+
+<h2>
+🍽️ Full Menu
+</h2>
+
+
+<div id="menuItems">
+</div>
+
+
+<div class="cart-bar">
+
+<span>
+🛒
+<span id="cartCount">0</span>
+items
+
+&nbsp; · &nbsp;
+
+RM
+<span id="cartTotal">
+0.00
+</span>
+
+</span>
+
+
+<button onclick="showCart()">
+View Cart
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+
+<!-- ================= CART ================= -->
+
+<div id="cart" class="hidden">
+
+<section>
+
+<h2>
+🛒 Your Order
+</h2>
+
+
+<div id="cartItems">
+</div>
+
+
+<div class="card">
+
+<b>
+Total
+</b>
+
+<div
+id="finalTotal"
+style="
+font-size:28px;
+font-weight:bold;
+margin-top:8px;
+"
+>
+RM0.00
+</div>
+
+</div>
+
+
+<button
+class="primary"
+onclick="confirmOrder()"
+>
+
+Confirm Order
+
+</button>
+
+
+<br><br>
+
+
+<button
+class="secondary"
+style="width:100%"
+onclick="showPage('menu')"
+>
+
+Back to Menu
+
+</button>
+
+</section>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+
+/* ================= FOOD DATA ================= */
+
+const foods = [
+
+{
+name: "Grilled Chicken Bowl",
+price: 9.90,
+icon: "🍗",
+description: "Grilled chicken, vegetables & brown rice",
+tags: ["healthy", "maintain", "energy"]
+},
+
+{
+name: "Teriyaki Salmon Bowl",
+price: 12.90,
+icon: "🐟",
+description: "Salmon, vegetables & rice",
+tags: ["healthy", "maintain", "energy"]
+},
+
+{
+name: "Avocado Egg Bowl",
+price: 8.50,
+icon: "🥑",
+description: "Egg, avocado, greens & corn",
+tags: ["healthy", "maintain"]
+},
+
+{
+name: "Chicken Salad",
+price: 8.90,
+icon: "🥗",
+description: "Fresh greens, chicken & light dressing",
+tags: ["healthy", "light"]
+},
+
+{
+name: "Tuna Wrap",
+price: 7.90,
+icon: "🌯",
+description: "Tuna, lettuce & tomato wrap",
+tags: ["healthy", "light", "energy"]
+},
+
+{
+name: "Fruit Yogurt",
+price: 5.90,
+icon: "🍓",
+description: "Yogurt with fresh seasonal fruit",
+tags: ["healthy", "light"]
+},
+
+{
+name: "Energy Chicken Rice",
+price: 10.90,
+icon: "🍚",
+description: "Chicken, egg, rice & vegetables",
+tags: ["energy", "maintain"]
+},
+
+{
+name: "Veggie Sandwich",
+price: 6.90,
+icon: "🥪",
+description: "Wholegrain bread, vegetables & egg",
+tags: ["light", "healthy"]
+},
+
+{
+name: "Fresh Lemon Tea",
+price: 3.90,
+icon: "🍋",
+description: "Refreshing lemon tea",
+tags: ["healthy", "light", "energy"]
+},
+
+{
+name: "Iced Green Tea",
+price: 3.50,
+icon: "🍵",
+description: "Unsweetened green tea",
+tags: ["healthy", "light", "maintain"]
+}
+
+];
+
+
+let cart = [];
+
+
+
+/* ================= PAGE SWITCH ================= */
+
+function showPage(page) {
+
+const pages = [
+"home",
+"test",
+"resultPage",
+"menu",
+"cart"
+];
+
+pages.forEach(function(id) {
+
+document
+.getElementById(id)
+.classList
+.add("hidden");
+
+});
+
+
+document
+.getElementById(page)
+.classList
+.remove("hidden");
+
+
+window.scrollTo(0,0);
+
+}
+
+
+
+/* ================= BMI ================= */
+
+function calculateBMI() {
+
+const height =
+parseFloat(
+document.getElementById("height").value
+);
+
+const weight =
+parseFloat(
+document.getElementById("weight").value
+);
+
+
+const goal =
+document.getElementById("goal").value;
+
+
+if (
+!height ||
+!weight ||
+height < 80 ||
+height > 250 ||
+weight < 20 ||
+weight > 300
+) {
+
+alert(
+"Please enter a valid height and weight."
+);
+
+return;
+
+}
+
+
+const bmi =
+weight /
+Math.pow(height / 100, 2);
+
+
+let category;
+
+
+if (bmi < 18.5) {
+
+category = "Below Normal Range";
+
+}
+else if (bmi < 25) {
+
+category = "Normal Range";
+
+}
+else if (bmi < 30) {
+
+category = "Above Normal Range";
+
+}
+else {
+
+category = "High BMI Range";
+
+}
+
+
+document
+.getElementById("bmiNumber")
+.innerText =
+bmi.toFixed(1);
+
+
+document
+.getElementById("bmiCategory")
+.innerText =
+category;
+
+
+
+/* recommendation message */
+
+if (bmi < 18.5) {
+
+document
+.getElementById("recommendationText")
+.innerText =
+"Let's choose balanced and energy-supporting meals.";
+
+}
+
+else if (bmi < 25) {
+
+document
+.getElementById("recommendationText")
+.innerText =
+"Great! Let's build a balanced meal.";
+
+}
+
+else {
+
+document
+.getElementById("recommendationText")
+.innerText =
+"Here are some lighter and balanced choices to explore.";
+
+}
+
+
+
+/* filter food */
+
+let recommended;
+
+
+if (bmi < 18.5) {
+
+recommended =
+foods.filter(
+food => food.tags.includes("energy")
+);
+
+}
+
+else if (bmi >= 25) {
+
+recommended =
+foods.filter(
+food =>
+food.tags.includes("light") ||
+food.tags.includes("healthy")
+);
+
+}
+
+else {
+
+recommended =
+foods.filter(
+food => food.tags.includes(goal)
+);
+
+}
+
+
+/* display */
+
+document
+.getElementById("recommendedFoods")
+.innerHTML =
+recommended
+.slice(0,4)
+.map(foodCard)
+.join("");
+
+
+showPage("resultPage");
+
+}
+
+
+
+/* ================= FOOD CARD ================= */
+
+function foodCard(food) {
+
+return `
+
+<div class="card food">
+
+<div class="food-icon">
+
+${food.icon}
+
+</div>
+
+
+<div class="food-info">
+
+<h3>
+${food.name}
+</h3>
+
+<p>
+${food.description}
+</p>
+
+<div class="price">
+
+RM ${food.price.toFixed(2)}
+
+</div>
+
+</div>
+
+
+<button
+class="add-button"
+onclick="addToCart('${food.name}')"
+>
+
+Add
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+
+/* ================= FULL MENU ================= */
+
+function loadMenu() {
+
+document
+.getElementById("menuItems")
+.innerHTML =
+foods
+.map(foodCard)
+.join("");
+
+}
+
+
+
+/* ================= ADD CART ================= */
+
+function addToCart(name) {
+
+const food =
+foods.find(
+item => item.name === name
+);
+
+
+const existing =
+cart.find(
+item => item.name === name
+);
+
+
+if (existing) {
+
+existing.quantity++;
+
+}
+else {
+
+cart.push({
+
+name: food.name,
+
+price: food.price,
+
+quantity: 1
+
+});
+
+}
+
+
+updateCart();
+
+
+alert(
+food.name +
+" has been added to your cart!"
+);
+
+}
+
+
+
+/* ================= CART UPDATE ================= */
+
+function updateCart() {
+
+let count = 0;
+
+let total = 0;
+
+
+cart.forEach(function(item) {
+
+count += item.quantity;
+
+total +=
+item.price *
+item.quantity;
+
+});
+
+
+document
+.getElementById("cartCount")
+.innerText =
+count;
+
+
+document
+.getElementById("cartTotal")
+.innerText =
+total.toFixed(2);
+
+}
+
+
+
+/* ================= SHOW CART ================= */
+
+function showCart() {
+
+const container =
+document.getElementById("cartItems");
+
+
+if (cart.length === 0) {
+
+container.innerHTML = `
+
+<div class="card">
+
+Your cart is empty.
+
+</div>
+
+`;
+
+}
+
+else {
+
+container.innerHTML =
+cart
+.map(function(item) {
+
+return `
+
+<div class="card">
+
+<b>
+${item.name}
+</b>
+
+<div style="
+display:flex;
+justify-content:space-between;
+margin-top:8px;
+">
+
+<span>
+Qty: ${item.quantity}
+</span>
+
+<span>
+RM ${(item.price * item.quantity).toFixed(2)}
+</span>
+
+</div>
+
+</div>
+
+`;
+
+})
+.join("");
+
+}
+
+
+let total = 0;
+
+
+cart.forEach(function(item) {
+
+total +=
+item.price *
+item.quantity;
+
+});
+
+
+document
+.getElementById("finalTotal")
+.innerText =
+"RM" +
+total.toFixed(2);
+
+
+showPage("cart");
+
+}
+
+
+
+/* ================= CONFIRM ================= */
+
+function confirmOrder() {
+
+if (cart.length === 0) {
+
+alert(
+"Your cart is empty."
+);
+
+return;
+
+}
+
+
+alert(
+"🎉 Demo order confirmed!\n\nPlease proceed to the counter."
+);
+
+}
+
+
+
+/* ================= START ================= */
+
+loadMenu();
+
+</script>
+
+</body>
+</html>
